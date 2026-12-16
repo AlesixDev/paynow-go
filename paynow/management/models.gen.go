@@ -1711,6 +1711,7 @@ const (
 	EmailTemplateTypeDtoSubscriptionRenewalUpcoming                 = gen.EmailTemplateTypeDtoSubscriptionRenewalUpcoming
 	EmailTemplateTypeDtoTrialEndingSoon                             = gen.EmailTemplateTypeDtoTrialEndingSoon
 	EmailTemplateTypeDtoUnspecified                                 = gen.EmailTemplateTypeDtoUnspecified
+	EmailTemplateTypeDtoUserPasswordResetRequired                   = gen.EmailTemplateTypeDtoUserPasswordResetRequired
 	EmailTemplateTypeDtoUserTwoFactorResetCode                      = gen.EmailTemplateTypeDtoUserTwoFactorResetCode
 	EmailTemplateTypeDtoUserTwoFactorResetCompleted                 = gen.EmailTemplateTypeDtoUserTwoFactorResetCompleted
 	EmailTemplateTypeDtoUserTwoFactorResetIdentityLink              = gen.EmailTemplateTypeDtoUserTwoFactorResetIdentityLink

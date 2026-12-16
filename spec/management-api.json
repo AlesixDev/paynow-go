@@ -26618,7 +26618,8 @@
           "fast_checkout_owner_device_verified",
           "user_two_factor_reset_code",
           "user_two_factor_reset_identity_link",
-          "user_two_factor_reset_completed"
+          "user_two_factor_reset_completed",
+          "user_password_reset_required"
         ],
         "type": "string"
       },
