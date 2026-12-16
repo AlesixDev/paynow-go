@@ -1,0 +1,78 @@
+name: Update API Spec
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-api-spec
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: update-api-spec
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: internal/tools/go.mod
+          cache-dependency-path: internal/tools/go.sum
+
+      - name: Download the live specs
+        run: |
+          for api in storefront-api management-api gameserver-api webhook-definitions; do
+            curl -fsSL --retry 3 "https://api.paynow.gg/swagger/$api/openapi.json" -o "spec/$api.json"
+          done
+
+      - name: Look for changes
+        id: check
+        run: |
+          if git diff --quiet -- spec; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif git fetch --depth=1 origin "$BRANCH" && git diff --quiet FETCH_HEAD -- 'spec/*.json'; then
+            echo "These specs are already in the $BRANCH branch."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          sed -i "s/Downloaded on [0-9-]*\./Downloaded on $(date -u +%F)./" spec/README.md
+          go -C internal/tools run ./apigen
+
+      - name: Test
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Open or update the pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git switch -c "$BRANCH"
+          git add spec internal/gen paynow
+          git commit -m "feat(spec): update paynow openapi documents"
+          git push --force origin "$BRANCH"
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create \
+              --base "$GITHUB_REF_NAME" \
+              --head "$BRANCH" \
+              --title "feat(spec): update paynow openapi documents" \
+              --body "PayNow changed its OpenAPI documents. \`go vet\` and \`go test\` passed. Check the diff for removed or renamed methods and fields before merging and tagging a release."
+          fi
