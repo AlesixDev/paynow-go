@@ -1,0 +1,1 @@
+{"event_type":"ON_ORDER_COMPLETED","event_id":"411486491630370816","body":{"id":"411486491630370817","store_id":"411486491630370818","pretty_id":"PN-TEST","currency":"usd","total_amount":1500,"customer":{"id":"411486491630370819","name":"John"},"lines":[]}}
