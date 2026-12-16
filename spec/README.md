@@ -2,6 +2,9 @@
 
 Published by PayNow and stored unmodified. Downloaded on 2026-12-16.
 
+PayNow also publishes them in [PayNow-gg/openapi](https://github.com/PayNow-gg/openapi) under
+the [MIT license](LICENSE).
+
 | File | Source |
 | --- | --- |
 | `storefront-api.json` | https://api.paynow.gg/swagger/storefront-api/openapi.json |

@@ -246,4 +246,6 @@ paynow-go/
 
 ## <img src=".github/icons/info.svg" width="20" height="20" alt="" /> License
 
-Released under the [MIT license](LICENSE). The icons come from Lucide (ISC).
+Released under the [MIT license](LICENSE). The OpenAPI documents in `spec/` come from
+[PayNow-gg/openapi](https://github.com/PayNow-gg/openapi) and are under
+[PayNow's MIT license](spec/LICENSE). The icons come from Lucide (ISC).
