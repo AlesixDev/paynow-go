@@ -667,6 +667,7 @@ const (
 	EmailTemplateTypeDtoSubscriptionRenewalUpcoming        EmailTemplateTypeDto = "subscription_renewal_upcoming"
 	EmailTemplateTypeDtoTrialEndingSoon                    EmailTemplateTypeDto = "trial_ending_soon"
 	EmailTemplateTypeDtoUnspecified                        EmailTemplateTypeDto = "unspecified"
+	EmailTemplateTypeDtoUserPasswordResetRequired          EmailTemplateTypeDto = "user_password_reset_required"
 	EmailTemplateTypeDtoUserTwoFactorResetCode             EmailTemplateTypeDto = "user_two_factor_reset_code"
 	EmailTemplateTypeDtoUserTwoFactorResetCompleted        EmailTemplateTypeDto = "user_two_factor_reset_completed"
 	EmailTemplateTypeDtoUserTwoFactorResetIdentityLink     EmailTemplateTypeDto = "user_two_factor_reset_identity_link"
@@ -743,6 +744,8 @@ func (e EmailTemplateTypeDto) Valid() bool {
 	case EmailTemplateTypeDtoTrialEndingSoon:
 		return true
 	case EmailTemplateTypeDtoUnspecified:
+		return true
+	case EmailTemplateTypeDtoUserPasswordResetRequired:
 		return true
 	case EmailTemplateTypeDtoUserTwoFactorResetCode:
 		return true
