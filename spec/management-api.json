@@ -6169,7 +6169,7 @@
           "game-servers"
         ],
         "summary": "Update a console for a game server.",
-        "description": "Performs a delta update of the console for a game server in the specified store.",
+        "description": "Performs a delta update of the console for a game server in the specified store. The password is required when changing the host, port or secure setting.",
         "operationId": "GameServersConsole_UpdateGameServerConsole",
         "parameters": [
           {
@@ -6240,7 +6240,7 @@
         ],
         "x-paynow-mcp": {
           "name": "paynow_update_game_server_console",
-          "description": "Partial update. Send only the fields to change. type cannot be changed after creation. Changing the address or password reconnects.",
+          "description": "Partial update. Send only the fields to change. type cannot be changed after creation. Changing 'host', 'port' or 'secure' requires sending 'password' too. Changing the address or password reconnects.",
           "readOnly": false
         }
       },

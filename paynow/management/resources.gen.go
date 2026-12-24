@@ -2133,7 +2133,7 @@ func (r *GameServersResource) CreateGameServerConsole(ctx context.Context, gameS
 
 // UpdateGameServerConsole: Update a console for a game server.
 //
-// Performs a delta update of the console for a game server in the specified store.
+// Performs a delta update of the console for a game server in the specified store. The password is required when changing the host, port or secure setting.
 //
 // PATCH /v1/stores/{storeId}/gameservers/{gameServerId}/console
 func (r *GameServersResource) UpdateGameServerConsole(ctx context.Context, gameServerID string, body UpdateGameServerConsoleDto, opts ...RequestOption) (*GameServerConsoleDto, error) {
