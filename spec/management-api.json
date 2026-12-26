@@ -15671,7 +15671,7 @@
         "x-gitbook-ignore": true,
         "x-paynow-mcp": {
           "name": "paynow_get_orders_summary",
-          "description": "Returns order figures for fixed windows: today, yesterday, month to date, previous month and lifetime. For an arbitrary range use paynow_get_orders_summary_for_range.",
+          "description": "Returns order figures for fixed windows: today, yesterday, month to date, previous month and lifetime, with the windows taken in the required 'tz' IANA time zone, such as 'UTC'. For an arbitrary range use paynow_get_orders_summary_for_range.",
           "readOnly": true
         }
       }

@@ -1,6 +1,6 @@
 # OpenAPI documents
 
-Published by PayNow and stored unmodified. Downloaded on 2026-12-24.
+Published by PayNow and stored unmodified. Downloaded on 2026-12-26.
 
 PayNow also publishes them in [PayNow-gg/openapi](https://github.com/PayNow-gg/openapi) under
 the [MIT license](LICENSE).
